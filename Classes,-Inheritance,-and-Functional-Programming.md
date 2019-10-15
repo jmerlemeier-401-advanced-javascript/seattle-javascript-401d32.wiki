@@ -33,16 +33,26 @@ function factoryFunction() {
 #### 2. Concatenative Inheritance / Cloning / Mixins
 #### 3. Functional Inheritance
 
-
-
 ***
 
 ### Functional Programming
 
 [link](https://eloquentjavascript.net/1st_edition/chapter6.html)
 
+This reading was confusing and not helpful to me.
+
 ***
 
 ### Functional Programming in Javascript— With Practical Examples (Part 1) - 2016
 
 [link](https://www.freecodecamp.org/news/functional-programming-in-js-with-practical-examples-part-1-87c2b0dbc276/)
+
+* FP means writing programs as a set of small, reusable functions.
+* ![fantasyland specs in js](https://cdn-media-1.freecodecamp.org/images/1*fwhU3xa-92GSWXCfUg2PKg.png)
+* A JS class is a “Functor?? I thought there were not classes in JS
+* FUNCTOR: Any class(or construction function) or a datatype that stores a value and implements “map” method is called a “Functor”.
+
+
+
+
+
