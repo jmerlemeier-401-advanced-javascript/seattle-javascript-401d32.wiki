@@ -98,7 +98,7 @@ let request = (url) => {
   if (url) {
    return JSON.stringify({data: "Julie"});
   }
-  return new Error();
+  return {error: 'something went wrong'}; //error is captured and properly displayed
 }
 
 async function getData(url) {   //promisifies function 
@@ -106,10 +106,10 @@ async function getData(url) {   //promisifies function
     let result = await request(url);
     console.log(result);
   } catch(e) {
-      console.warn(e);
+    console.warn(e);
   }
 }
-
+//console.log(getData('www.google.com'));
 getData('www.google.com');
 ```
 
