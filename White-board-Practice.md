@@ -1,11 +1,11 @@
-Problem Domain
-I/O
-Visualization
-Algorithm: no code
-Pseudo Code: should be able to write code almost perfectly given this step.
-Code
-Testing: run real values and try to break it.
-Efficiency (white board
+1. Problem Domain
+2. I/O
+3. Visualization
+4. Algorithm: no code
+5. Pseudo Code: should be able to write code almost perfectly given this step.
+6. Code
+7. Testing: run real values and try to break it.
+8. Efficiency (Space and Time. O(n) or O(1) or O(n^2) or ...
 
 * Whiteboard for 1 hour, code out solution, submit PR and photo of whiteboard prior to midnight the same day. 
 * repo: data-structures-and-algorithms with challenges subdirectory
