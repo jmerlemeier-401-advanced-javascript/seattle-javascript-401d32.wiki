@@ -169,29 +169,92 @@ let err;
 describe('tests our generic logs from handler', () => {
 
   beforeEach(() => {
-    warn = jest.mock(global.console, 'warn').mockImplementation(() => {}); //returns a function from the specified parameters
-    log = jest.mock(global.console, 'log').mockImplementation(() => {});
-    err = jest.mock(global.console, 'err').mockImplementation(() => {});
+    warn = jest.spyOn(global.console, 'warn').mockImplementation(() => {}); //returns a function from the specified parameters
+    log = jest.spyOn(global.console, 'log').mockImplementation(() => {});
+    err = jest.spyOn(global.console, 'err').mockImplementation(() => {});
   });
 
   afterEach(() => {
     jest.restoreAllMocks();
   });
 
-  if ('should use the appropriate log', () => {
+  it ('should use the appropriate log', () => {
     const errorMessage = 'oh no';
     const data = null;
     asyncModule.handler(errorMessage, data);
-    expect(warn).toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(errorMessage);
     expect(error).not.toHaveBeenCalled();
     expect(log).not.toHaveBeenCalled();
   });
-
-//describe
+  
+  it ('Testing doCallback', (done) => {
+    let testData = 'Hello';
+    let myHandler = (err, data) => {
+      expect(err).toBe(null);
+      expect(data).toEqual(testData); 
+      done(); //need because testing async module
+    }
+    asynchModule.doCallback.(testData, myHandler);
+  })
 });
 ```
 
+***
 
+### Buffer (built in object, global) and Binary something blah TCP connection? Hex values 0-9 A-F? Encoding some set of info.
+
+=> Used to modify objects in NODE
+
+```js
+'use strict'
+
+const data = Buffer.from('bald', 'UTF-8');
+
+console.log(data);
+
+console.log(data.toString()); //converts it back to original string. Assuming it was a string to begin with.
+
+console.log(data.toString('hex'));
+
+console.log(data[0]); //the first character encoded somewhere between 0 and 248
+
+data[1] = 111;
+
+console.log(data.toString());
+```
+=> Use fs library (Node's way of hooking into operating systems API via V8 engine. Will look at files, write and read, create buffer streams. async but no promises, so will need to promisify.
+
+```js
+'use strict'
+
+const fs = require('fs')
+
+const showFile = (err, data) => {
+  if (err){
+    throw err;
+  } else {
+    console.log(data);
+  }
+}
+
+const reader = (file, callback) => {
+  fs.readFile(file, (err, data) => {
+    if (err) {
+      callback(err);
+    } else {
+      callback(null, data.toString());
+    }
+  });
+}
+
+reader('../data/test.txt', showFile);
+
+
+
+//const util = require('util');
+//const readFilePromise = util.promisify();
+
+```
 
 
 
