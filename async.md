@@ -18,6 +18,18 @@ callstack: stack frame live here. execution contexts
 * Event loop: look at stack and task queue. If the stack is emty, it take the first thing on the queue and runs it (pushes callback onto the stack). The callback is run in the stack and boom.
 * webAPIs work the same. ajax requests and such. 
 
+***
+
+Callbacks
+Promises
+async/await
+
+
+
+
+
+
+
 
 
 
