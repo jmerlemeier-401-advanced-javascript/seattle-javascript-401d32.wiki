@@ -106,7 +106,7 @@ async function getData(url) {   //promisifies function
     let result = await request(url);
     console.log(result);
   } catch(e) {
-    console.warn(e);
+    console.warn('whooops');
   }
 }
 //console.log(getData('www.google.com'));
