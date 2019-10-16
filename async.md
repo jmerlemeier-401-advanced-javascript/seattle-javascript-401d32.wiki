@@ -20,9 +20,28 @@ callstack: stack frame live here. execution contexts
 
 ***
 
-Callbacks
-Promises
-async/await
+#### 1. Callbacks: design pattern to handle asynchronicity
+* passing a function into another function. 
+
+#### 2. Promises 
+* a special type of function created with a constructor
+
+```js
+const longTask = (data) => new Promise((resolve, reject) => {
+  //specify conditions that satisfy a pass and fail. When should you resolve and when should you reject.
+  if (!data) {
+    reject('Uh ohhhh');
+  } else {
+    resolve(data);
+  }
+});
+
+longTask(true)
+    .then(data => console.log(data))
+    .catch(e => console.warm(e));
+```
+
+#### 3. Async/await
 
 
 
