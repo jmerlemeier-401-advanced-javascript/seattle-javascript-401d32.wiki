@@ -37,8 +37,12 @@ const longTask = (data) => new Promise((resolve, reject) => {
 });
 
 longTask(true)
-    .then(data => console.log(data))
-    .catch(e => console.warm(e));
+    .then(data => {
+      console.log(data)
+      return data
+    })
+    .then(newData => console.log(newData))
+    .catch(e => console.warn(e));
 ```
 
 #### 3. Async/await
