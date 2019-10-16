@@ -149,8 +149,47 @@ module.exports = {
   doPromise
 }
 ```
-=> make _(__tests__)_ directory and file called async.test.js
+=> **TESTING**: make _(__tests__)_ directory and file called async.test.js
+=> Make sure you run commands: 
+`npm init -y`
+`npm install --save-dev jest`
+others??
+=> When run tests, run `npm run test`
 
+```js
+'use strict'
+
+const asyncModule = require('../lib/async');
+
+//test handler
+let warn;
+let log;
+let err;
+
+describe('tests our generic logs from handler', () => {
+
+  beforeEach(() => {
+    warn = jest.mock(global.console, 'warn').mockImplementation(() => {}); //returns a function from the specified parameters
+    log = jest.mock(global.console, 'log').mockImplementation(() => {});
+    err = jest.mock(global.console, 'err').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  if ('should use the appropriate log', () => {
+    const errorMessage = 'oh no';
+    const data = null;
+    asyncModule.handler(errorMessage, data);
+    expect(warn).toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
+    expect(log).not.toHaveBeenCalled();
+  });
+
+//describe
+});
+```
 
 
 
