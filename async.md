@@ -113,8 +113,43 @@ async function getData(url) {   //promisifies function
 getData('www.google.com');
 ```
 
+***
+
+### Let's apply this all to NODE
+* node looks for index.js so make sure you have this file
+* Create 3 functions: handler, one that uses callback and one that uses promise.
 
 
+```js
+'use strict'
+
+const handler = (err, data) => {
+  if (err) {
+    console.error(err);
+    return;
+  }
+  console.log(data);
+}
+
+const doCallback = (args, cb) => {
+  setTimeout( () => {
+    cb(null, arg);
+  }, 1000);
+}
+
+const doPromise = (arg) => {
+  return new Promise((resolve, reject) => {
+    args ? resolve(args) : reject('Oh Noooo');
+  });
+};
+
+module.exports = {
+  handler, 
+  doCallback,
+  doPromise
+}
+```
+=> make _(__tests__)_ directory and file called async.test.js
 
 
 
