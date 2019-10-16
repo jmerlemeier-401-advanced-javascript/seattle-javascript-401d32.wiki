@@ -16,3 +16,29 @@ write a function to reverse an array in place (without utilizing any built-in me
 branch: array-reverse
 mkdir arrayReverse
 file: array-reverse.js
+
+```
+let testArray = ['l', 'a', 'p', 't', 'o', 'p'];
+
+function reversedArray(array){
+  for(let i = array.length-1; i >= (array.length-1)/2; i--){
+    let a = array[i];
+    // console.log(a);
+    let b = array[array.length-1-i];
+    // console.log(b);
+    array[array.length-1-i] = a;
+    array[0 + i] = b;
+  }
+  return array;
+}
+reversedArray(testArray);
+```
+
+
+
+
+
+
+
+
+
