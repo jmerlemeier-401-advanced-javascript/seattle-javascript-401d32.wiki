@@ -30,6 +30,8 @@ const errorFirst = (err, data) => {
 }
 ```
 
+***
+
 #### 2. Promises 
 * a special type of function created with a constructor
 
@@ -53,6 +55,8 @@ longTask(true)
 ```
 
 => you can turn functions into promises
+WHY? We want to turn async functions into promises when they are not (they may be callbacks). 
+
 //util.promisify(function) => returns that function as a promise.
 ```
 const util = require('util');
@@ -82,10 +86,32 @@ promiseFunction('My awesome promise function')
   .catch(console.warn);
 ```
 
+***
 
-#### 3. Async/await
+#### 3. Async/Await
 
+=> Uses a special syntax for forcing async considerations
+=> We want to allow no blocking
 
+```js
+let request = (url) => {
+  if (url) {
+   return JSON.stringify({data: "Julie"});
+  }
+  return new Error();
+}
+
+async function getData(url) {   //promisifies function 
+  try {
+    let result = await request(url);
+    console.log(result);
+  } catch(e) {
+      console.warn(e);
+  }
+}
+
+getData('www.google.com');
+```
 
 
 
