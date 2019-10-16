@@ -22,6 +22,13 @@ callstack: stack frame live here. execution contexts
 
 #### 1. Callbacks: design pattern to handle asynchronicity
 * passing a function into another function. 
+* Error first callbacks: same idea as a normal callback but first param is error
+```js
+const errorFirst = (err, data) => {
+  if (err) throw err;
+  return data;
+}
+```
 
 #### 2. Promises 
 * a special type of function created with a constructor
@@ -44,6 +51,37 @@ longTask(true)
     .then(newData => console.log(newData))
     .catch(e => console.warn(e));
 ```
+
+=> you can turn functions into promises
+//util.promisify(function) => returns that function as a promise.
+```
+const util = require('util');
+```
+=> we can make our own promisify
+```js
+const someFunction = (word, cb) => {
+  cb(null, word);//error first callback
+}
+
+const promisify = (fn) => (...args) => {
+  return new Promise((resolve, reject) => {
+    fn(...args, (err, data) => {
+      if (err) {
+        reject(err);
+      } else {
+        resolve(data);
+      };
+    })
+  });
+};
+
+let promiseSomeFuntion = promisify(someFunction);
+
+promiseFunction('My awesome promise function')
+  .then(data => console.log(data)) //same as .then(console.log);
+  .catch(console.warn);
+```
+
 
 #### 3. Async/await
 
