@@ -67,19 +67,31 @@ class Message {
     this.data = [];
   }
   
-  get {
-
+  get(id) {
+    let response = this.data;
+    if (id) {
+      response = response.filter((message) => message.id == id) . //will run a loop
+    }
+    return response;
   }
 
-  create {
-
+  create(record) {
+    let newMessage = this.sanitize(record) //runs a check
   }
 
   update {
-
+    let newMessage = this.sanitize(record)
   }
 
   delete {
+
+  }
+
+  sanitize(entry) {
+  //runs the check on whether or not you should be able to modify any part of data(create, update)
+  //check the type for keys
+  //Make sure our output matches the schema, without putting too much effort on the user. 
+  //We will assign id, createdAt, and updatedAt
 
   }
 }
@@ -88,7 +100,7 @@ module.exports = Messages;
 
 ```
 
-
+- use a library `npm install --save uuid`
 
 
 
