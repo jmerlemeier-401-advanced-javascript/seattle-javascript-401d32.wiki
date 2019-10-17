@@ -1,3 +1,62 @@
+### Class 04
+
+## Data Modeling
+
+#### What?
+- Taking Real World data and finding a correlation in a computer language. 
+ex: boolean: things with a binary state.
+- Starts conceptually => Stated logic.
+- The output of data modeling in known as a schema.
+
+### CRUD
+- 4 behaviors of our data
+1. Create
+2. Read
+3. Update
+4. Delete
+
+#### Interfacing with our data
+- What is our API
+- REST API : strings - routes, controllers - methods on objects.
+- The specific mean in which data models interact with our persistent layer. 
+  - SQL db, MongoDB, ect.
+- Normalization and Validation: Shaping data so it is consistent and scalable. Knowing when to update or remove stale data.
+
+
+Interface: (from UI down to controller level and this is the interface with our persistence layer.
+```js
+let categories = new Category();
+categories.create({name: test1}) //create
+categories.get() //read
+categories.update(1, {name: test2})
+categories.delete(1); //Delete
+```
+
+Our Persistence Layer
+```js
+class categories {
+  constructor() {
+  this.schema = schema;
+  this.data = [];
+  }
+
+  delete();
+  get();
+  update();
+  create();
+}
+```
+
+
+
+
+
+
+
+
+
+***
+
 ### What is Data Modeling by Michelle Knight - 2017
 
 [link](https://www.dataversity.net/what-is-data-modeling/)
