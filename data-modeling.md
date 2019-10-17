@@ -54,6 +54,8 @@ Create a thing? USE CLASSES OR CONSTRUCTORS
 //file name is messages.js
 'use strict'
 
+const uuid = require('uuid')
+
 const schema = {
   id: {type: String, required: true},
   text: {type: String, required: true},
@@ -93,6 +95,26 @@ class Message {
   //Make sure our output matches the schema, without putting too much effort on the user. 
   //We will assign id, createdAt, and updatedAt
 
+    let record = {};
+
+    Object.keys(this.schema).forEach(field => {
+      if(this.schema[field].required) {
+        if (entry[field]) {
+          record[field] = entry[field];
+        } else {
+          if (field === 'id') {
+           record.id = uuid();
+          } else if (field === 'createdAt') {
+           record.createdAt = new Date();
+          } else if (field === 'updatedAt') {
+           record.updatedAt = new Date();
+          }
+        }
+       } else {
+         valid = false;
+       }
+       return valid ? record : undefined;
+    });
   }
 }
 
