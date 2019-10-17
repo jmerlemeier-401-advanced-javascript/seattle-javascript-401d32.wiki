@@ -46,7 +46,47 @@ class categories {
   create();
 }
 ```
+***
 
+Create a thing? USE CLASSES OR CONSTRUCTORS
+
+```js
+//file name is messages.js
+'use strict'
+
+const schema = {
+  id: {type: String, required: true},
+  text: {type: String, required: true},
+  createdAt: {type: String, required: true},
+  updatedAt: {type: String, required: true}
+}
+
+class Message {
+  constructor() {
+    this.schema = schema;
+    this.data = [];
+  }
+  
+  get {
+
+  }
+
+  create {
+
+  }
+
+  update {
+
+  }
+
+  delete {
+
+  }
+}
+
+module.exports = Messages;
+
+```
 
 
 
