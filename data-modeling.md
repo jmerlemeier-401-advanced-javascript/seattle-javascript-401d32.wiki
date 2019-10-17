@@ -54,7 +54,7 @@ Create a thing? USE CLASSES OR CONSTRUCTORS
 //file name is messages.js
 'use strict'
 
-const uuid = require('uuid')
+const uuid = require('uuid/v4');
 
 const schema = {
   id: {type: String, required: true},
@@ -80,9 +80,9 @@ class Message {
   create(record) {
     let newMessage = this.sanitize(record) //runs a check
     if (newMessage.id) {
-      this.data.push(record);
+      this.data.push(newMessage);
     }
-    return record;
+    return newMessage;
   }
 
   update {
@@ -125,6 +125,34 @@ class Message {
 }
 
 module.exports = Messages;
+
+```
+
+```js
+//make directory __tests__
+/make file message.test.js
+
+'use strict';
+
+const Messages = require('../models/messages');
+
+describe('Messages Model', () => {
+  
+  let messages;
+
+  beforeEach( () => {
+    messages = new Messages();
+  });
+
+  it('Can create a new message', () => {
+    let newMessage = { text: 'test message'};
+
+    const message = message message.create(newMessage);
+    expect(message.text).toBe('test message');
+    expect(message.id).toBeDefined;
+  });
+});
+
 
 ```
 
