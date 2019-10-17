@@ -11,6 +11,11 @@
 * repo: data-structures-and-algorithms with challenges subdirectory
 * new branch of repo : [name]
 
+Challenge 2:
+InsertShiftArray with no built in methods
+simple unit test - when I get this input, do I get this output.
+***
+
 Challenge 1:
 write a function to reverse an array in place (without utilizing any built-in methods).
 branch: array-reverse
