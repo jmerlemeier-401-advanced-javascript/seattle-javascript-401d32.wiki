@@ -85,11 +85,11 @@ class Message {
     return newMessage;
   }
 
-  update {
+  update() {
     let newMessage = this.sanitize(record)
   }
 
-  delete {
+  delete() {
 
   }
 
