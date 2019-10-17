@@ -79,6 +79,10 @@ class Message {
 
   create(record) {
     let newMessage = this.sanitize(record) //runs a check
+    if (newMessage.id) {
+      this.data.push(record);
+    }
+    return record;
   }
 
   update {
@@ -94,8 +98,9 @@ class Message {
   //check the type for keys
   //Make sure our output matches the schema, without putting too much effort on the user. 
   //We will assign id, createdAt, and updatedAt
-
-    let record = {};
+    
+    let valid = true;
+    let record = {};//results we pass back
 
     Object.keys(this.schema).forEach(field => {
       if(this.schema[field].required) {
@@ -113,8 +118,9 @@ class Message {
        } else {
          valid = false;
        }
-       return valid ? record : undefined;
+      } 
     });
+    return valid ? record : undefined;
   }
 }
 
