@@ -144,12 +144,14 @@ describe('Messages Model', () => {
     messages = new Messages();
   });
 
-  it('Can create a new message', () => {
+  it('Can create and fetch a new message', () => {
     let newMessage = { text: 'test message'};
 
     const message = message message.create(newMessage);
+    const allMessages = message.get();
     expect(message.text).toBe('test message');
-    expect(message.id).toBeDefined;
+    expect(message.id).toBeDefined();
+    expect(allMessages.length).toBe(1);
   });
 });
 
