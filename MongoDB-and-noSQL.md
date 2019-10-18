@@ -23,11 +23,68 @@ SQL vs NoSQL
 - `use <new name of db>` //it will create db
 - `db.collections.find({text: "my awesome message}).pretty`
 
+***
+
+`npm init -y`
+`npm install --save mongoose`
+`mkdir db`
+`mongod --dbpath db`
+`mkdir models` //touch messages-schema.js
+
+## INDEX.JS
+```js
+'use strict';
+
+const mongoose = require('mongoose');
+
+const MONGOOSE_URI='mongodb:localhost:27017/class05';
+
+mongoose.connect(MONGOOSE_URI, {
+  useNewURLParser: true'
+  useUnifiedTopology: true,
+});
+
+//CREATE
+const Messages = require('./models/messages-schema');
+
+const handleCreate = () => {
+  const newMessage = new Messages({text: "my new messages"});
+  newMessage.save()
+    .then(message => console.log('message'))
+    .catch(error => console.log('whoops'), err));
+};
+
+//FETCH (static, does not come off instance of constructor)
+const handleFetch = () => {
+  Messages.find('bad')
+    .then(allMessages => console.log(allMessages))
+    .catch(err => console.error(err));
+}
 
 
+//==== EXECUTABLE CODE ====
+handleCreate();
+handleFetch();
+```
 
+## MESSAGES-SCHEMA.JS
+```js
+'use strict';
 
+const mongoose = require('mongoose');
 
+const messages = mongoose.Schema({
+  text: { type: String, required: true },
+  createdAt: { type: Date, required: true, default: new Date() },
+  updatedAt: { type: Date, required: true, default: new Date() },
+})
+//Mongo gives you an ID, but change it if you want to encode any info. 
+
+const model = mongoose.model('messages', messages);
+
+module.exports = model;
+
+```
 
 
 
