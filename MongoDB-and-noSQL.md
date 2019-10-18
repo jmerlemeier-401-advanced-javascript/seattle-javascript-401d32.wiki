@@ -30,6 +30,7 @@ SQL vs NoSQL
 `mkdir db`
 `mongod --dbpath db`
 `mkdir models` //touch messages-schema.js
+MAKE SURE update package.json file with scripts
 
 ## INDEX.JS
 ```js
@@ -103,8 +104,72 @@ module.exports = model;
 
 ## TESTING, supergoose
 - mocking a mongo db? use library called mongodb memory server.
+`npm install --save mongodb-memory-server`
 
+## __tests__/supergoose.js 
+```js
+'use strict';
 
+const mongoose = require('mongoose');
+const MongoMemoryServer = require('mongodb-memory-server').default;
+
+let mongoServer;
+
+async function startDB() {
+  mongoServer = new MongoMemoryServer();
+
+  const mongoURI = await mongoServer.getConnectionString();
+
+ const mongooseOptions = {
+   useNewURLParser: true'
+   useUnifiedTopology: true,
+ }
+
+  await mongoose.connect(mongoURI, mongooseOptions);
+
+}
+
+async function stopDB(){
+   await mongoose.disconnect();
+
+   beforeAll(startDB);
+   afterAll(stopDB); 
+
+  //Quality of life
+  if (!module.parent) {
+    describe('supergoose', () => {
+      it('can connect', async () => {
+        expect(mongoose.connection.db).toBeDefined();
+      });
+    });
+  }
+}
+
+```
+## __tests__/messages.test.js
+```js
+'use strict';
+
+const Messages = require('../models/messages-schema');
+//const messages = new Messages();
+
+require('./supergoose.js');
+
+describe('Messages Model', () => {
+  it ('Can create a new message', (done) => {
+    const newMessage = new Messages({ text: 'testing messages'})
+    newMessage.save()
+      .then(message => {
+        expect(message.text).toBe('testing messages');
+        done();
+      }).catch(err => {
+         console.log(err);
+         done();
+      });
+  });
+}) 
+
+```
 
 
 
