@@ -48,15 +48,15 @@ mongoose.connect(MONGOOSE_URI, {
 const Messages = require('./models/messages-schema');
 
 const handleCreate = () => {
-  const newMessage = new Messages({text: "my new messages"});
-  newMessage.save()
+  const newMessage = new Messages({text: 'I should be uppercased.'});
+  newMessage.save()   //it is able to be manipulated in other file once saved.
     .then(message => console.log('message'))
     .catch(error => console.log('whoops'), err));
 };
 
 //FETCH (static, does not come off instance of constructor)
 const handleFetch = () => {
-  Messages.find('bad')
+  Messages.find({})
     .then(allMessages => console.log(allMessages))
     .catch(err => console.error(err));
 }
@@ -80,11 +80,40 @@ const messages = mongoose.Schema({
 })
 //Mongo gives you an ID, but change it if you want to encode any info. 
 
+//Lifecycle functionality
+//not a post request, it means something after the fact
+messages.post('find', function(record) {
+  console.log(record) //we get back an array
+}) 
+
+messages.post('save', function(record) {
+  record.text = record.text.toUpperCase();
+})
+
 const model = mongoose.model('messages', messages);
 
 module.exports = model;
 
 ```
+
+##### No join, so need virtual join.. 🍰 
+
+
+***
+
+## TESTING, supergoose
+- mocking a mongo db? use library called mongodb memory server.
+
+
+
+
+
+
+
+
+
+
+
 
 
 
