@@ -28,7 +28,5 @@ Want code with lowest big O we can make it.
 - They do not want you to increase the time complexity without a good reasons. Explain why and explain the penalty you will pay for having that in your code. 
 - How does your code change based on the input.
 
-
-
-
+##### Challenge: Yes, finding the answer, but can you find a more optimal answer??
 
