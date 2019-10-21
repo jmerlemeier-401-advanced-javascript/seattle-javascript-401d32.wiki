@@ -41,6 +41,9 @@ Defining the linked list: What properties?? A: HEAD (Reference to the node).
 Define the node: What properties?? A: value {Any} and next {Node}.
 Traverse the linked list.
 
+Where do we use this?
+Arrays take up a lot of space. These are used to save space and they are faster. 
+
 Resources:
 https://codefellows.github.io/common_curriculum/data_structures_and_algorithms/Code_401/class-05/resources/singly_linked_list.html  
 https://en.wikipedia.org/wiki/Linked_list#Singly_linked_lists
