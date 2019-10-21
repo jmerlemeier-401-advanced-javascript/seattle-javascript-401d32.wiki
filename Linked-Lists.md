@@ -17,3 +17,21 @@ Class LINKED LIST:
 Class NODE:
 - value (type: any)
 - next (type: node)
+
+Use a constructor to make new nodes.
+The challenge is traversing:
+   ```js
+ALGORTIHM Includes (value)
+		// INPUT <-- integer value
+		// OUTPUT <-- boolean
+			
+			Current <-- Head
+
+			WHILE Current is not NULL
+				IF Current.Value is equal to value
+					return TRUE
+
+				Current <-- Current.Next
+
+			return FALSE
+```
