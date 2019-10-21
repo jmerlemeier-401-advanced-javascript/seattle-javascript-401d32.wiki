@@ -7,3 +7,4 @@
    * you have to traverse the list
 
 
+![linked list](https://codefellows.github.io/common_curriculum/data_structures_and_algorithms/Code_401/class-05/resources/images/LinkedList1.PNG)
