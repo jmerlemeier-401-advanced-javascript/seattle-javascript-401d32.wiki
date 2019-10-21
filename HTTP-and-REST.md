@@ -1,0 +1,27 @@
+### HTTP
+- can be done in a RESTful or non-RESTful way.
+- the language used by machines to talk to each other.
+- Start: a verb get, post, patch, delete
+
+### REST
+- representational Static Transfer (example: Postman)
+- a client wants some info 
+- a design pattern that utilizes HTTP
+- our HTTP verbs represent what action is being performed:
+   * GET for fetching
+   * POST for creating 
+   * PATCH/PUT to change/replace an item
+   * DELETE for removing an item
+- Our location is always going to include a resource:
+   * /categories
+   * /products
+   * For every resource, we represent the functionality performed with a verb + resource. 
+   * If we want specifics add params
+
+
+
+
+
+
+
+
