@@ -22,9 +22,11 @@ Want code with lowest big O we can make it.
 1. Linear Time - For loop `O(n)` assumes the size of the input.
 2. Quadratic Time - Nested For Loop `O(n) * O(n) = O(n^2)`
 
-
-
-
+### Interviews:
+- O(n) --> most efficient solution
+- Guess the time complexity of basic functions like arr.map(). 
+- They do not want you to increase the time complexity without a good reasons. Explain why and explain the penalty you will pay for having that in your code. 
+- How does your code change based on the input.
 
 
 
