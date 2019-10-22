@@ -69,6 +69,7 @@ const ll = new LinkedList();
 
 ll.head = new Node(1);
 ll.head.next = new Node(2);
+ll.traverse();
 
 ```
 
