@@ -1,4 +1,5 @@
 ### HTTP
+
 - can be done in a RESTful or non-RESTful way.
 - the language used by machines to talk to each other.
 - Start: a verb get, post, patch, delete
@@ -6,6 +7,7 @@
 - Request/Response
 
 ### REST
+
 - NEEDS AN ENDPOINT
 - representational Static Transfer (example: Postman)
 - a client wants some info 
