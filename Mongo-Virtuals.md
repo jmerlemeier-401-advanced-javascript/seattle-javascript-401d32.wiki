@@ -10,12 +10,33 @@
 'use strict'
 
 const express = require('express');
+const mongoose = require('mongoose');
+
+const categories = require('./categories');
+const products = require('./products');
+
+const mongooseOptions = {
+  useNewUrlParser:true,
+  useCreateIndex: true,
+};
+
+mongoose.connect('mongodb://localhost:27017/nameofDB', mongooseOptions);
+
 const app = express();
 
-app.get('/categories', () => {})
-app.get('/categories', () => {})
-app.get('/categories', () => {})
-app.get('/categories', () => {})
+app.get('/categories', async (req, res) => {
+  const data = await categories.find({})
+  res.send(data);
+})
+
+app.post('/categories', () => {
+  const newCategory = new categories(req.body);
+  const data = newCategory.save();
+  res.send(data);
+})
+
+app.put('/categories', () => {})
+app.delete('/categories', () => {})
 ```
 
 MONGOOSE SCHEMA for PRODUCTS.JS
@@ -65,6 +86,7 @@ categories.pre('find', function() {
 module.exports = mongoose.model('categories', categories);
 
 ```
+
 
 
 
