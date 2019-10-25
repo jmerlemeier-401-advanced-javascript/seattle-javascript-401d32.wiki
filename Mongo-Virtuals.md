@@ -5,5 +5,66 @@
 - WE do not want to add a bunch of products to our array, expensive and prone to bugs. 
 - We can combine lifecycle hooks to take fields that match on separate models (instances of schema) and associate them. This is like a JOIN in SQL. 
 
+//SERVER.JS
+```js
+'use strict'
+
+const express = require('express');
+const app = express();
+
+app.get('/categories', () => {})
+app.get('/categories', () => {})
+app.get('/categories', () => {})
+app.get('/categories', () => {})
+```
+
+MONGOOSE SCHEMA for PRODUCTS.JS
+```js
+
+const mongoose = require('mongoose');
+
+const products = mongoose Schema({
+  name: String'
+  category: String,
+});
+
+module.exports = mongoose.model('products', products);
+
+```
+
+MONGOOSE SCHEMA for CATEGORIES.JS
+```js
+'use strict';
+
+const mongoose = require('mongoose');
+
+const categories = mongoose.Schema({
+  name: String,
+  description: String,
+}, {
+  toObject: { virtual: true },
+}, {
+  toJSON: { virtual: true }
+});
+
+categories.virtual('products', {
+  ref: 'products', //same name as specified schema
+  localField: 'name', //use name to find other products
+  foreignField: 'category'
+  justOne: false,
+})
+
+categories.pre('find', function() {
+  try{
+    this.populate('products')
+  } catch(e) {
+    console.error('Find Categories error'); 
+  }
+})
+
+module.exports = mongoose.model('categories', categories);
+
+```
+
 
 
