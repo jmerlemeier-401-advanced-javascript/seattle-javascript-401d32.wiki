@@ -43,7 +43,7 @@ const simpleSchema = buildSchema(`
 `); //make sure use backticks
 
 const simpleResolver = {
-  message: () => 'Hey there!';
+  message: () => 'Hey there!',
 }
 
 const graph = expressGraphQL({
@@ -60,6 +60,9 @@ app.listen(3000, () => console.log(`Server up on 3000`);
 
 
 ```
+
+Then run `node server.js`
+Then go to browser: localhost:3000/graphql
 
 
 
