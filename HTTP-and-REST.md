@@ -6,6 +6,7 @@
 - Request/Response
 
 ### REST
+- NEEDS AN ENDPOINT
 - representational Static Transfer (example: Postman)
 - a client wants some info 
 - a design pattern that utilizes HTTP
