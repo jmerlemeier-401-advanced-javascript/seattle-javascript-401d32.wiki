@@ -25,7 +25,9 @@ type Query {
 #### Take an exisiting API and turning it into a GraphQL API
 `npm install express graphql express-graphql`
 
-//express server with graphQL
+
+SERVER.JS
+//express server with graphQL 
 ```js
 'use strict';
 
@@ -52,8 +54,6 @@ const graph = expressGraphQL({
   graphiql: true
 })
 
-router.use('/graphql', graph);
-
 app.use(router);
 
 app.listen(3000, () => console.log(`Server up on 3000`);
@@ -73,7 +73,7 @@ CREATE MEMORY.JS
 const express = require('express');
 const { buildSchema } = require('graphql');
 const expressGraphql = require('express-graphql');
-const router = express.Router();
+const router = require('./memory.js');
 
 const people = [
   {id: 1, firstName: 'Jim', lastName: 'Singh', role: student}
