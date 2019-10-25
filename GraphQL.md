@@ -57,12 +57,84 @@ router.use('/graphql', graph);
 app.use(router);
 
 app.listen(3000, () => console.log(`Server up on 3000`);
-
-
 ```
 
 Then run `node server.js`
 Then go to browser: localhost:3000/graphql
+
+***
+
+
+CREATE MEMORY.JS
+//will handle in memory query
+```js
+'use strict'
+
+const express = require('express');
+const { buildSchema } = require('graphql');
+const expressGraphql = require('express-graphql');
+const router = express.Router();
+
+const people = [
+  {id: 1, firstName: 'Jim', lastName: 'Singh', role: student}
+  {id: 2, firstName: 'Nance', lastName: 'Johanson', role: teacher}
+];
+
+const schema = buildSchema(`
+  type Query {
+    person(id: INT!): Person
+    people(lastName: String!, role: String): [Person]
+  }
+
+  type Person {
+    id: Int
+    firstName: String
+    lastName: String
+    role: String
+  }
+`)
+
+const getPerson = function(args) {
+  let id = args.id;
+  return people.filter(person => {
+    return person.id == id;
+  })[0];
+}
+
+const getPeople = function (args) {
+  if(Object.keys(args).length) {
+   return people.filter(person => {
+    return (args.lastName ? args.lastName === person.lastName : true)//if person.lastname is in the args, get the last name or the role.
+      (args.role ? args.role == person.role : true);
+   });
+  } else {
+      return people;
+  }
+}
+
+//define resolvers for queries
+const root = {
+  person: getPerson,
+  people: get People,
+}
+
+const graph = expressGraphql({
+  schema: schema,
+  root: root,
+  graphiql: true
+})
+
+router.use('/graphql', graph);
+
+module.exports = router;
+
+
+```
+
+
+
+
+
 
 
 
