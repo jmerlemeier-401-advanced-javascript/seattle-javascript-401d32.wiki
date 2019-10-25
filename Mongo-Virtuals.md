@@ -23,6 +23,7 @@ const mongooseOptions = {
 mongoose.connect('mongodb://localhost:27017/nameofDB', mongooseOptions);
 
 const app = express();
+app.use(express.JSON());
 
 app.get('/categories', async (req, res) => {
   const data = await categories.find({})
