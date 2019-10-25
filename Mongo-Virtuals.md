@@ -45,7 +45,7 @@ MONGOOSE SCHEMA for PRODUCTS.JS
 const mongoose = require('mongoose');
 
 const products = mongoose Schema({
-  name: String'
+  name: String,
   category: String,
 });
 
