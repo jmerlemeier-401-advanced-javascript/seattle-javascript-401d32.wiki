@@ -77,7 +77,8 @@ const router = require('./memory.js');
 
 const people = [
   {id: 1, firstName: 'Jim', lastName: 'Singh', role: student}
-  {id: 2, firstName: 'Nance', lastName: 'Johanson', role: teacher}
+  {id: 2, firstName: 'Nance', lastName: 'Johansson', role: teacher}
+  {id: 3, firstName: 'Tatiana', lastName: 'Rubinski', role: student}
 ];
 
 const schema = buildSchema(`
