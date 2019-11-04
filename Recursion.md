@@ -1,4 +1,5 @@
 ## Recursion and Project Prep
+LEVERAGE THE JS CALL STACK in order to navigate binary trees.
 
 - What is recursion?
   - a function that calls itself.
@@ -25,7 +26,26 @@ function add(a, b) {
 }
 ```
 
+- Write a function that traverses a linkedlist.
 
+```js
+//assume you are bringing in Node class and LinkedList class
+
+function traverse(node) {
+  console.log(node);
+   
+  //base case: our answer we are accounting for.
+  if (!node.next) { 
+    return node.value;
+  }
+ traverse(node.next);
+}
+
+//Time: O(n)
+//Space: O(n)
+
+//They add SOOOOO many calls to the call stack. Great to test problem solving, but not always used in code.
+```
 
 
 
