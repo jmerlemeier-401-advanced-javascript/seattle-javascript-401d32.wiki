@@ -1,3 +1,24 @@
+### lecture
+- Exchanging data
+- I want (IP address #1) to talk to (IP address #2).
+- Internet: combo pf IP and TCP
+- HTTP is a layer on top of TCP
+
+
+![OSI model](https://www.google.com/url?sa=i&source=images&cd=&ved=2ahUKEwic9ebCp9blAhVYgp4KHQDDBC4QjRx6BAgBEAQ&url=https%3A%2F%2Fmedium.com%2F%40int0x33%2Fday-51-understanding-the-osi-model-f22d5f3df756&psig=AOvVaw0BwFcE3BiOl_8F91t-NS83&ust=1573154549250295)
+
+#### TCP connection
+- HOST says that client(s) can connect to an address and port
+- It uses events to facilitate the connection process. 
+- Sends data <--> using _streams_.
+- Streams are small, string based data packets.
+- ORDER MATTERS
+
+
+#### Node and the net library
+
+***
+
 ### TCP (Transmission Control Protocol) Explained
 [link](https://www.lifewire.com/tcp-transmission-control-protocol-3426736)
 - Ensures reliable data transmission.
