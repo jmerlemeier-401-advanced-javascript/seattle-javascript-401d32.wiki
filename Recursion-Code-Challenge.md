@@ -36,17 +36,17 @@ function traversal(node) {
   return; 
   }
   
-if (node.value % 3 === 0 && node.value % 5 === 0) {
- node.value = 'fizzbuzz'
-}
-if (node.value % 3 === 0){
-node.value = 'fizz'
-}
-if (node.value % 5 === 0){
-node.value = 'buzz'
-}
-traversal(node.left);
-traversal(node.right);
+  if (node.value % 3 === 0 && node.value % 5 === 0) {
+    node.value = 'fizzbuzz'
+  }
+  if (node.value % 3 === 0){
+    node.value = 'fizz'
+  }
+  if (node.value % 5 === 0){
+    node.value = 'buzz'
+  }
+  traversal(node.left);
+  traversal(node.right);
 }
 
 //Make a tree
