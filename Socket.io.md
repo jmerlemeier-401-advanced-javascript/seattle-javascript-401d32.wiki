@@ -13,8 +13,17 @@
 - Socket.IO is a library
 - Built on top of the WebSockets API (Client side) and Node.js.
 - Communication between web clients and servers.
+- Sometimes uses web sockets
 - Uses ExpressJS
 - `npm install --save express socket.io`
+
+#### What does it allow us to do??
+- Used a lot with chat applications
+- Allows us to emit messages to any connected clients.
+- Create our own custom events
+- Namespaces: similar to endpoints in HTTPs REST. 
+- Hey, I have a socket at port:3001 or I have an namespace at /people or /room.
+- No more buffers. Socket.io encodes data.
 
 ```js
 var app = require('express')();
