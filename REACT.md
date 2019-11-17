@@ -1,0 +1,35 @@
+* React is a declarative, efficient, and flexible JavaScript library for building user interfaces.
+* Pieces of code are called 'components'. Components contain both _logic_ and _markup_.
+* JSX produces React “elements”
+  `const element = <h1>Hello, world!</h1>;`
+* Use a function to embed the result (user) into an h1 element:
+```
+function formatName(user) {
+  return user.firstName + ' ' + user.lastName;
+}
+
+const user = {
+  firstName: 'Harper',
+  lastName: 'Perez'
+};
+
+const element = (
+  <h1>
+    Hello, {formatName(user)}!
+  </h1>
+);
+
+ReactDOM.render(
+  element,
+  document.getElementById('root')
+);
+```
+* You can also use **if** statements and **for** loops
+```
+function getGreeting(user) {
+  if (user) {
+    return <h1>Hello, {formatName(user)}!</h1>;
+  }
+  return <h1>Hello, Stranger.</h1>;
+}
+```
