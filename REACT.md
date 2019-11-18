@@ -6,10 +6,15 @@
 [Tic-Tac-Toe Codepen](https://codepen.io/gaearon/pen/oWWQNa) .  
 [SASS](https://sass-lang.com/) . 
 
-
 ***
 
+Bookmarks:
+[React Cheat Sheet](https://devhints.io/react) .  
+[React Cheat Sheet 2](https://reactcheatsheet.com/) .  
+[SASS Cheat Sheet](https://devhints.io/sass) .  
+[SASS Playground](https://www.sassmeister.com/)
 
+***
 
 * React is a declarative, efficient, and flexible JavaScript library for building user interfaces.
 * Pieces of code are called 'components'. Components contain both _logic_ and _markup_.
