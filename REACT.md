@@ -3,7 +3,8 @@
 [Intro to JSX](https://reactjs.org/docs/introducing-jsx.html) .  
 [Rendering Elements](https://reactjs.org/docs/rendering-elements.html) .  
 [Make Tic-Tac-Toe with React](https://reactjs.org/tutorial/tutorial.html) .  
-[Tic-Tac-Toe Codepen](https://codepen.io/gaearon/pen/oWWQNa) .  
+[Tic-Tac-Toe Codepen](https://codepen.io/gaearon/pen/oWWQNa) . 
+[Awesome React Github](https://github.com/enaqx/awesome-react) .  
 [SASS](https://sass-lang.com/) . 
 
 ***
@@ -20,6 +21,9 @@
 * Pieces of code are called 'components'. Components contain both _logic_ and _markup_.
 * JSX produces React “elements”
   `const element = <h1>Hello, world!</h1>;`
+* Each React element is a Javascript Object.
+* To “remember” things, components use state.
+* All React component classes that have a constructor should start it with a super(props) call.
 * Use a function to embed the result (user) into an h1 element:
 ```
 function formatName(user) {
