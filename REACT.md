@@ -1,10 +1,14 @@
 ### Resources: 
-[React Hello World](https://reactjs.org/docs/hello-world.html)
-[Intro to JSX](https://reactjs.org/docs/introducing-jsx.html)
-[Rendering Elements](https://reactjs.org/docs/rendering-elements.html)
-[Make Tic-Tac-Toe with React](https://reactjs.org/tutorial/tutorial.html)
-[Tic-Tac-Toe Codepen](https://codepen.io/gaearon/pen/oWWQNa)
-[SASS](https://sass-lang.com/)
+[React Hello World](https://reactjs.org/docs/hello-world.html) .  
+[Intro to JSX](https://reactjs.org/docs/introducing-jsx.html) .  
+[Rendering Elements](https://reactjs.org/docs/rendering-elements.html) .  
+[Make Tic-Tac-Toe with React](https://reactjs.org/tutorial/tutorial.html) .  
+[Tic-Tac-Toe Codepen](https://codepen.io/gaearon/pen/oWWQNa) .  
+[SASS](https://sass-lang.com/) . 
+
+
+***
+
 
 
 * React is a declarative, efficient, and flexible JavaScript library for building user interfaces.
