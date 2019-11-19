@@ -55,3 +55,20 @@ function getGreeting(user) {
   return <h1>Hello, Stranger.</h1>;
 }
 ```
+***
+# React Tutorial, Mosh Hamedani
+[link](https://www.youtube.com/watch?v=Ke90Tje7VS0)
+
+## Build shopping cart app
+* Building components (independent and reusable). Together they make UI interfaces.
+* Every React app is a tree of components starting with the root 'app'.
+
+```js
+//basic component
+
+class Main extends React.Component{
+  state = {};
+  render() {
+  }
+}
+```
