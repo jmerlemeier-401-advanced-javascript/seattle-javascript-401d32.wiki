@@ -9,3 +9,6 @@
     - Only a parent can pass elements down to children.
 
 Building a Tree, trickle down. 
+
+How do we change values inside of State?
+setState()
