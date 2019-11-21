@@ -55,3 +55,8 @@ How do you analyze an algorithm>
 - Big omega - floor - minimum time.
 - Big Theta - set of functions that grow at the same rate as g(n).
 - E .  'in the set'
+
+Sigma notation is just a for loop
+double sigma notation is nested for loops
+
+### Summation formulas
