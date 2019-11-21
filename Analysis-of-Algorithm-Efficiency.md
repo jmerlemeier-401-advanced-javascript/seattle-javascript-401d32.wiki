@@ -59,4 +59,4 @@ How do you analyze an algorithm>
 Sigma notation is just a for loop
 double sigma notation is nested for loops
 
-### Summation formulas
+###### Summation formulas for more research
