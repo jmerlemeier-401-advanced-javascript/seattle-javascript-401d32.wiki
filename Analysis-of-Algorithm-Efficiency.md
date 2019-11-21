@@ -48,3 +48,10 @@ How do you analyze an algorithm>
 - Primary focus: **Order of growth** and the **running time**. 
 - How does Order of growth go from 0 --> infinity.
  
+***
+
+### Three types of Notations 
+- Big O - O(g(n)) - grows no faster than g(n) - high ceiling
+- Big omega - floor - minimum time.
+- Big Theta - set of functions that grow at the same rate as g(n).
+- E .  'in the set'
