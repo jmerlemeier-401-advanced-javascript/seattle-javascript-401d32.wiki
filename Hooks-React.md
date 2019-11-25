@@ -18,4 +18,8 @@ function Example() {
   );
 }
 ```
+* `useState` is a function, it can be called from an event handler or elsewhere.
+* It returns the current state value and a function that lets you update it. 
+* It takes in one argument: the initial state.
+
 
