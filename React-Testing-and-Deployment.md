@@ -15,10 +15,26 @@ Enzyme.configure({ adapter: new Adapter() });
 
 ### Create-React-App and Deployment with AWS CloudPipline 
 - Question the author tackles: "I was interested in building a continuous integration pipeline for a create-react-app starter app using AWS." ([link](https://medium.com/@jeffreyrussom/react-continuous-deployments-with-aws-codepipeline-f5034129ff0e))
+
+
 - STEPS:
-  1. Set up React App: 
+1. Set up React App: 
 ``` 
 $ npm install -g create-react-app
 $ create-react-app my-shiny-app
 ```
-  2. 
+2. cd into newly created app and run `npm start`
+3. Use CLI to create git repo
+```
+$ git init
+$ git add .
+$ git commit -m "Initial commit"
+$ git remote add origin git@github.com:qswitcher/my-shiny-app.git
+$ git push -u origin master
+```
+4. Decide what service you want to deploy on ([link](https://create-react-app.dev/docs/deployment/))
+  - AWS Amplify
+  - Netlify
+  - FireBase
+  - GitHub Pages 
+  - Heroku
