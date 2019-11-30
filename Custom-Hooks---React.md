@@ -1,4 +1,5 @@
 ### Custom Hooks
+- Remember, hooks are JS functions
 - No specific signature
 - I decide if it takes arguments and what it returns.
 - Name should always start with 'use'.
@@ -28,3 +29,4 @@ function FriendListItem(props) {
   );
 }
 ```
+
