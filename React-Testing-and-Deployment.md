@@ -26,10 +26,11 @@ $ create-react-app my-shiny-app
 2. cd into newly created app and run `npm start`
 3. Use CLI to create git repo
 ```
+*First make sure delete any .git directory associated with this repo.
 $ git init
 $ git add .
 $ git commit -m "Initial commit"
-$ git remote add origin git@github.com:qswitcher/my-shiny-app.git
+$ git remote add origin https://github.com/jmerlemeier-401-advanced-javascript/basic-react-app.git
 $ git push -u origin master
 ```
 4. Decide what service you want to deploy on ([link](https://create-react-app.dev/docs/deployment/))
