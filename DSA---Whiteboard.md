@@ -25,3 +25,25 @@ Iteratively && Recursively
 - Ways out of a maze
 - Deep Traversals
 - Creating other DS from an array
+
+***
+
+### Graph
+- Netflix, you may also like
+- Social Networks, friend suggestions
+- Mapping
+- Traffic control
+
+
+
+
+
+
+
+
+
+
+
+
+
+.
