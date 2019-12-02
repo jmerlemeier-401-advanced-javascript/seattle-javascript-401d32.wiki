@@ -26,6 +26,7 @@ $ create-react-app my-shiny-app
 2. cd into newly created app and run `npm start`
 3. Use CLI to create git repo
 ```
+*Create an empty repo on your github (you will use that link when you make the remote below)
 *First make sure delete any .git directory associated with this repo.
 $ git init
 $ git add .
