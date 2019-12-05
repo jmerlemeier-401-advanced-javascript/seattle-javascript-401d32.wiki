@@ -1,4 +1,4 @@
-### combineReducers(reducers)
+### combineReducers(reducers) --- imported from 'redux';
 👍 this helper function takes in an {obj of reducers}.  
 👍 This function can be passed to createStore.  
 👍 It calls all reducers inside the reducer obj (the one it takes as an argument).
