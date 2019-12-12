@@ -15,3 +15,4 @@
 ## Typescript
 [docs](https://www.typescriptlang.org/docs/home.html)
 - goal to reduce reference and type errors
+- at the mercy of a compiler
