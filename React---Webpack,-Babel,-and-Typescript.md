@@ -9,6 +9,7 @@
 ## Babel
 [docs](https://babeljs.io/docs/en/)
 - JS transpiler
+`npm install @babel/core babel-loader @babel/present-react @babel/preset-typescript ...`
 
 ***
 
@@ -16,3 +17,21 @@
 [docs](https://www.typescriptlang.org/docs/home.html)
 - goal to reduce reference and type errors
 - at the mercy of a compiler
+
+
+
+### DEMO
+```js
+
+
+
+
+```
+
+
+
+
+
+
+
+
